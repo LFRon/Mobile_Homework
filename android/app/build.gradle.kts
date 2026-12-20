@@ -7,7 +7,8 @@ plugins {
 android {
     namespace = "com.example.lfron_mobilework"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    // 使用本机 SDK 目录中完整的 NDK r28（Flutter 默认指向的 28.2.13676358 目录不完整）。
+    ndkVersion = "28.0.13004108"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
