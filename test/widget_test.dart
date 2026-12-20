@@ -176,6 +176,33 @@ void main() {
       expect(called, isTrue);
     });
 
+
+    test('兼容直接返回 JSON 数组的接口（GET /site/list）', () async {
+      final mock = MockClient((request) async {
+        expect(request.url.path, '/site/list');
+        expect(request.headers['authorization'], 'jwt-token');
+        return http.Response.bytes(
+          utf8.encode(jsonEncode([
+            {
+              'id': 9,
+              'userName': 'lisi',
+              'siteName': '数智农业场景监测',
+              'type': '露天种植',
+              'iotDeviceId': '88886666',
+              'address': '山东省青岛市青岛绿色果园',
+              'crops': '大蒜',
+            },
+          ])),
+          200,
+          headers: {'content-type': 'application/json'},
+        );
+      });
+      final client = buildClient(mock, token: 'jwt-token');
+      final data = await client.get('/site/list');
+      expect(data, isA<List<dynamic>>());
+      expect((data as List).single['siteName'], '数智农业场景监测');
+    });
+
     test('知识搜索对中文关键词进行 URL 编码', () async {
       late Uri requested;
       final mock = MockClient((request) async {

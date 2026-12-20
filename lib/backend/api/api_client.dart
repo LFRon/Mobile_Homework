@@ -123,6 +123,18 @@ class ApiClient {
       }
     }
 
+    // 后端个别接口（如 GET /site/list）直接返回 JSON 数组，没有 Result 包装。
+    if (parsed is List) {
+      if (statusCode >= 200 && statusCode < 300) {
+        return parsed;
+      }
+      throw ApiException(
+        '服务器错误（HTTP $statusCode）',
+        statusCode: statusCode,
+        isUnauthorized: statusCode == 401,
+      );
+    }
+
     if (parsed is Map) {
       final map = Map<String, dynamic>.from(parsed);
       final code = jsonIntOrNull(map['code']);
