@@ -24,7 +24,6 @@ class SiteAddressField extends StatelessWidget {
           label: '地块地址',
           hintText: '可手动填写，也可从地址簿选择',
           prefixIcon: const Icon(Icons.place_outlined),
-          maxLines: 2,
           maxLength: 100,
           enabled: !controller.saving.value,
         ),

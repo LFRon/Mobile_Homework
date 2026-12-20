@@ -45,7 +45,6 @@ class AddressFormFields extends StatelessWidget {
             hintText: '例如：山东省青岛市城阳区示范农场',
             helperText: '2-40 个字',
             prefixIcon: const Icon(Icons.place_outlined),
-            maxLines: 3,
             maxLength: 40,
             enabled: enabled,
           ),

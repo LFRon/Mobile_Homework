@@ -53,7 +53,6 @@ class ProfileFields extends StatelessWidget {
             label: '联系地址（选填）',
             hintText: '例如：山东省青岛市',
             prefixIcon: const Icon(Icons.home_outlined),
-            maxLines: 2,
             maxLength: 100,
             enabled: enabled,
           ),
